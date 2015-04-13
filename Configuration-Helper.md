@@ -2,6 +2,7 @@
 Its an easy-to-read helper to read configuration files (web.config, app.config). It has three methods to read configurations: standard appSettings section, custom NameValue sections, external key files.
 
 ## AppSettings
+Contains custom application settings. This is a predefined configuration section provided by the .NET Framework (see <https://msdn.microsoft.com/en-us/library/aa903313(v=vs.71).aspx>).
 ### Writing the config
 ```xml
 <configuration>

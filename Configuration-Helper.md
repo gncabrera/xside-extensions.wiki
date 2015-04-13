@@ -1,0 +1,90 @@
+# Configuration helper
+Its an easy-to-read helper to read configuration files (web.config, app.config). It has three methods to read configurations: standard appSettings section, custom NameValue sections, external key files.
+
+## AppSettings
+### Writing the config
+```xml
+<configuration>
+    <appSettings>
+    	<add key="MyKeyTest" value="12" />
+  	</appSettings>
+</configuration>
+```
+### Usage
+```c#
+	// Loads the configuration
+	DefaultConfiguration.LoadConfiguration().LoadAppSettings();
+    
+    // DefaultConfiguration.AppSettings is a Dictionary with all keys and values as strings
+    string value1 = DefaultConfiguration.AppSettings["MyKeyTest"];
+    
+    // The method GetAppSettingsValue returns a typed value of the key
+    int value2 = DefaultConfiguration.GetAppSettingsValue<int>("MyKeyTest")
+```
+
+## Custom NameValue Sections
+Name value sections behave like the appSettings with the difference that they get their own custom tag like <my-configuration></my-configuration>
+### Writing the config
+Custom sections need to be declared in the configSections tag as follows:
+```xml
+<configuration>
+  <configSections>
+    <!-- Section declaration as a NameValueCollection -->
+	<section name="section-A" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+	<section name="section-B" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  </configSections>
+  
+  <section-A>
+    <add key="MyKeyTestA" value="true" />
+  </section-A>
+  
+  <section-B>
+    <add key="MyKeyTestB" value="true" />
+  </section-B>
+</configuration>
+```
+### Usage
+```c#
+	// Loads the sections
+	DefaultConfiguration.LoadConfiguration().LoadSections("section-A", "section-B");
+    
+    // DefaultConfiguration.Sections Dictionary with all sections with their keys and values as string
+    Dictionary<string, Dictionary<string,string>> sectionA = DefaultConfiguration.Sections["section-A"];
+    bool value1 = sectionA["MyKeyTestA"];
+    
+    // The method will return the value of the key as bool
+    int value2 = DefaultConfiguration.GetSectionValue<int>("section-A", "MyKeyTestA");
+```
+## Keys File
+It's an external file where the values are encrypted with a Master Password. Its useful for those cases where you don't want to write sensitive data in the config file.
+When loading the file, all unencrypted values will be encrypted and can be accessible from the DefaultConfiguration class
+
+### Creating the keys file
+```
+# A simple comment line
+
+# Property keys can only be alphanumeric, '-' or '.'
+# Property values can be anything
+property1=my-password
+my-secret-token=123456789
+MyProject.MyPass=superPassword123
+
+# On load, invalid lines will informed and a ConfigurationErrorsException will be raised
+#invalid%key=1233456789
+```
+
+### Usage
+
+```c#
+// Loads the specified keys file
+DefaultConfiguration.LoadConfiguration().LoadKeyFile(@"C:\path\to\file");
+
+// Loads the specified key file from %APPDATA%\folder\my-file
+DefaultConfiguration.LoadConfiguration().LoadKeyFileFromAppData(@"folder\my-file.key"); 
+
+// DefaultConfiguration.KeysFile is a Dictionary with all keys and values as strings
+string value1 = DefaultConfiguration.KeysFile["my-secret-token"];
+    
+// Gets the value of the key as int
+int value2 = DefaultConfiguration.GetKeysFileValue<int>("my-secret-token")
+```

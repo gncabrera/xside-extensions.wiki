@@ -24,7 +24,7 @@ Contains custom application settings. This is a predefined configuration section
 ```
 
 ## Custom NameValue Sections
-Name value sections behave like the appSettings with the difference that they get their own custom tag like <my-configuration></my-configuration>
+These custom sections define settings for custom configuration sections like AppSettings that use the NameValueSectionHandler or DictionarySectionHandler classes. See <https://msdn.microsoft.com/en-us/library/aa903356(v=vs.71).aspx>.
 ### Writing the config
 Custom sections need to be declared in the configSections tag as follows:
 ```xml

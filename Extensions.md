@@ -98,5 +98,28 @@ Console.WriteLine(dictionaryWithObjects.Select(pair => pair.Key + " - " + pair.V
 // Object3 - Desc3
 ```
 
+## Conversion Extensions
+### string.ConvertTo<T>();
+Tries to convert the string to the specified Type. If the default value is set, this will be returned in case of any error.
 
+```c#
+Assert.AreEqual(1234, "1234".ConvertTo<int>());
+Assert.AreEqual(12.34, "12.34".ConvertTo<decimal>());
+Assert.IsTrue("true".ConvertTo<bool>());
+Assert.IsTrue("TruE".ConvertTo<bool>());
 
+"abcd".ConvertTo<int>(); // this line will throw an Exception
+Assert.AreEqual(444, "abcd".ConvertTo<int>(444)); // this line will pass
+```
+### string.ConvertTo(type)
+When using reflection, for example, we don't have access to generic parameters, so when we need to convert strings to some objects, we can use this tool. Tries to convert the string to the specified Type. If the default value is set, this will be returned in case of any error.
+
+´´´c#
+Assert.AreEqual(1234, "1234".ConvertTo(typeof(int)));
+Assert.AreEqual(12.34, "12.34".ConvertTo(typeof(decimal)));
+Assert.AreEqual(true, "true".ConvertTo(typeof(bool)));
+Assert.AreEqual(true, "TruE".ConvertTo(typeof(bool)));
+
+"abcd".ConvertTo(typeof(int)); // this line will throw an Exception
+Assert.AreEqual(444, "abcd".ConvertTo(typeof(int), 444)); // this line will pass
+```

@@ -114,7 +114,7 @@ Assert.AreEqual(444, "abcd".ConvertTo<int>(444)); // this line will pass
 ### string.ConvertTo(type)
 When using reflection, for example, we don't have access to generic parameters, so when we need to convert strings to some objects, we can use this tool. Tries to convert the string to the specified Type. If the default value is set, this will be returned in case of any error.
 
-´´´c#
+```c#
 Assert.AreEqual(1234, "1234".ConvertTo(typeof(int)));
 Assert.AreEqual(12.34, "12.34".ConvertTo(typeof(decimal)));
 Assert.AreEqual(true, "true".ConvertTo(typeof(bool)));

@@ -44,21 +44,26 @@ Custom sections need to be declared in the configSections tag as follows:
   </section-A>
   
   <section-B>
-    <add key="MyKeyTestB" value="true" />
+    <add key="MyKeyTestB" value="55.33" />
   </section-B>
 </configuration>
 ```
 ### Usage
 ```c#
-	// Loads the sections
-	DefaultConfiguration.LoadConfiguration().LoadSections("section-A", "section-B");
-    
-    // DefaultConfiguration.Sections Dictionary with all sections with their keys and values as string
-    Dictionary<string, Dictionary<string,string>> sectionA = DefaultConfiguration.Sections["section-A"];
-    bool value1 = sectionA["MyKeyTestA"];
-    
-    // The method will return the value of the key as bool
-    int value2 = DefaultConfiguration.GetSectionValue<int>("section-A", "MyKeyTestA");
+// Loads all specified sections
+DefaultConfiguration.LoadConfiguration().LoadSections("section-A", "section-B");
+
+// DefaultConfiguration.Sections Dictionary with all sections with their keys and values as string
+Dictionary<string, string> sectionA = DefaultConfiguration.Sections["section-A"];
+Dictionary<string, string> sectionB = DefaultConfiguration.Sections["section-B"];
+
+// The method will return the value of the key as bool
+bool sectionAValue = DefaultConfiguration.GetSectionValue<bool>("section-A", "MyKeyTestA");
+Console.WriteLine("MyKeyTestA from Section A: " + sectionAValue);
+
+// The method will return the value of the key as decimal
+decimal sectionBValue = DefaultConfiguration.GetSectionValue<decimal>("section-B", "MyKeyTestB");
+Console.WriteLine("MyKeyTestB from Section B: " + sectionBValue);
 ```
 ## Keys File
 It's an external file where the values are encrypted with a Master Password. Its useful for those cases where you don't want to write sensitive data in the config file.

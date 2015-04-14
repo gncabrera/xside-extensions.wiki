@@ -98,7 +98,7 @@ Console.WriteLine(dictionaryWithObjects.Select(pair => pair.Key + " - " + pair.V
 // Object3 - Desc3
 ```
 
-## Conversion Extensions
+## Conversion & Encodiing Extensions
 ### string.ConvertTo<T>();
 Tries to convert the string to the specified Type. If the default value is set, this will be returned in case of any error.
 
@@ -122,4 +122,16 @@ Assert.AreEqual(true, "TruE".ConvertTo(typeof(bool)));
 
 "abcd".ConvertTo(typeof(int)); // this line will throw an Exception
 Assert.AreEqual(444, "abcd".ConvertTo(typeof(int), 444)); // this line will pass
+```
+
+### string.Base64Encoded() & string.Base64Decoded()
+As the method names state, this two functions encode/decode string to/form Base64.
+
+```c#
+var value = "My plain string";
+Console.WriteLine(value); // outputs: My plain string
+var encoded = value.Base64Encoded();
+Console.WriteLine(encoded); // outputs: TXkgcGxhaW4gc3RyaW5n
+var decoded = encoded.Base64Decoded();
+Console.WriteLine(decoded); // outputs: My plain string
 ```

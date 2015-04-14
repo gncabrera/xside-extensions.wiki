@@ -13,14 +13,15 @@ Contains custom application settings. This is a predefined configuration section
 ```
 ### Usage
 ```c#
-	// Loads the configuration
-	DefaultConfiguration.LoadConfiguration().LoadAppSettings();
-    
-    // DefaultConfiguration.AppSettings is a Dictionary with all keys and values as strings
-    string value1 = DefaultConfiguration.AppSettings["MyKeyTest"];
-    
-    // The method GetAppSettingsValue returns a typed value of the key
-    int value2 = DefaultConfiguration.GetAppSettingsValue<int>("MyKeyTest");
+// Loads the configuration
+DefaultConfiguration.LoadConfiguration().LoadAppSettings();
+
+// DefaultConfiguration.AppSettings is a Dictionary with all keys and values as strings
+Dictionary<string, string> appSettings = DefaultConfiguration.AppSettings;
+
+// The method GetAppSettingsValue returns a typed value of the key
+int appSettingsValueTyped = DefaultConfiguration.GetAppSettingsValue<int>("MyKeyTest");
+Console.WriteLine("MyKeyTest from AppSettings Parsing: " + appSettingsValueTyped);
 ```
 
 ## Custom NameValue Sections

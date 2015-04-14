@@ -98,3 +98,32 @@ string value1 = DefaultConfiguration.KeysFile["my-secret-token"];
 // Gets the value of the key as int
 int value2 = DefaultConfiguration.GetKeysFileValue<int>("my-secret-token")
 ```
+
+## Keeping things in order
+A nice way to keep all the configuration ordered is to write a wrapper like MyConfiguration and add all your settings there.
+
+### Sample custom configuration
+```c#
+public class MyConfiguration
+{
+	// AppSettings
+	public static int AppSettings_MyKeyTest { get { return DefaultConfiguration.GetAppSettingsValue<int>("MyKeyTest", 100); } }
+
+	// Sections
+	public static bool SectionA_MyKeyTest { get { return DefaultConfiguration.GetSectionValue<bool>("section-A", "MyKeyTestA", false); } }
+	public static decimal SectionB_MyKeyTest { get { return DefaultConfiguration.GetSectionValue<decimal>("section-B", "MyKeyTestB", 100); } }
+
+	// KeysFile
+    public static int KeysFile_Token { get { return DefaultConfiguration.GetKeysFileValue<int>("my-secret-token", 0); } }
+}
+
+```
+### Usage
+
+```c#
+Console.WriteLine("Getting data from MyConfiguration: ");
+Console.WriteLine("AppSettings_MyKeyTest: " + MyConfiguration.AppSettings_MyKeyTest);
+Console.WriteLine("SectionA_MyKeyTest: " + MyConfiguration.SectionA_MyKeyTest);
+Console.WriteLine("SectionB_MyKeyTest: " + MyConfiguration.SectionB_MyKeyTest);
+Console.WriteLine("KeysFile_Token: " + MyConfiguration.KeysFile_Token);
+```

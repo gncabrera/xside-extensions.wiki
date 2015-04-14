@@ -20,7 +20,7 @@ Contains custom application settings. This is a predefined configuration section
     string value1 = DefaultConfiguration.AppSettings["MyKeyTest"];
     
     // The method GetAppSettingsValue returns a typed value of the key
-    int value2 = DefaultConfiguration.GetAppSettingsValue<int>("MyKeyTest")
+    int value2 = DefaultConfiguration.GetAppSettingsValue<int>("MyKeyTest");
 ```
 
 ## Custom NameValue Sections

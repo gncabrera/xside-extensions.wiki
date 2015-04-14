@@ -25,6 +25,8 @@ Contains custom application settings. This is a predefined configuration section
 
 ## Custom NameValue Sections
 These custom sections define settings for custom configuration sections like AppSettings that use the NameValueSectionHandler or DictionarySectionHandler classes. See <https://msdn.microsoft.com/en-us/library/aa903356(v=vs.71).aspx>.
+
+In the end, both of them will end in a dictionary in the DefaultConfiguration class
 ### Writing the config
 Custom sections need to be declared in the configSections tag as follows:
 ```xml
@@ -32,6 +34,7 @@ Custom sections need to be declared in the configSections tag as follows:
   <configSections>
     <!-- Section declaration as a NameValueCollection -->
 	<section name="section-A" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+<!-- Section declaration as a Dictionary-->
 	<section name="section-B" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   </configSections>
   

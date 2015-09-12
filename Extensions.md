@@ -171,9 +171,9 @@ enum MyEnum
 }
 
 // We could do something like:
-foreach(MyEnum value in EnumExtensions.GetValues<MyEnum>()) 
+foreach(MyEnum val in EnumExtensions.GetValues<MyEnum>()) 
 {
-    Console.WriteLine(value.ToString); 
+    Console.WriteLine(val.ToString); 
 }
 
 // outputs:

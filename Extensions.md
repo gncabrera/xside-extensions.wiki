@@ -135,3 +135,5 @@ Console.WriteLine(encoded); // outputs: TXkgcGxhaW4gc3RyaW5n
 var decoded = encoded.Base64Decoded();
 Console.WriteLine(decoded); // outputs: My plain string
 ```
+
+## Enum Extensions

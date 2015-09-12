@@ -158,3 +158,27 @@ Console.WriteLine(MyEnum.Value3.GetDescription()); // outputs: "Value3"
 var v2 = MyEnum.Value2;
 Console.WriteLine(v2.GetDescription()); // outputs: "My description 2"
 ```
+
+### EnumExtensions.GetValues<T>()
+Return an IEnumerable with all the values of the specified enum type
+```c#
+// For example, if we have the following enum:
+enum MyEnum
+{
+    Value1,
+    Value2,
+    Value3
+}
+
+// We could do something like:
+foreach(MyEnum value in EnumExtensions.GetValues<MyEnum>()) 
+{
+    Console.WriteLine(value.ToString); 
+}
+
+// outputs:
+// Value1
+// Value2
+// Value3
+
+```

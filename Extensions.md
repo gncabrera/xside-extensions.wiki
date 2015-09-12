@@ -137,3 +137,24 @@ Console.WriteLine(decoded); // outputs: My plain string
 ```
 
 ## Enum Extensions
+### Enum.GetDescription()
+Reads a System.ComponentModel.DescriptionAttribute from an enum for an simple description reading.If no attribute is found on the enum value a ToString() is performed.
+```c#
+// For example, if we have the following enum:
+using System.ComponentModel;
+enum MyEnum
+{
+    [Description("My description 1")]
+    Value1,
+    [Description("My description 2")]
+    Value2,
+    Value3
+}
+
+// We could do something like:
+Console.WriteLine(MyEnum.Value1.GetDescription()); // outputs: "My description 1"
+Console.WriteLine(MyEnum.Value3.GetDescription()); // outputs: "Value3"
+
+var v2 = MyEnum.Value2;
+Console.WriteLine(v2.GetDescription()); // outputs: "My description 2"
+```

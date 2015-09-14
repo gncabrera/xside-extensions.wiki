@@ -33,11 +33,3 @@ WIP
 WIP
 ### Type.IsSubtypeOf<SuperType>()
 Returns true if the Type is subtype of <SuperType>
-
-
-```c#
-var list = new List<string> { "A", "B", "C", "D" };
-Console.WriteLine(list.JoinWithComma());
-// output:
-// A, B, C, D
-```

@@ -173,7 +173,7 @@ enum MyEnum
 // We could do something like:
 foreach(MyEnum val in EnumExtensions.GetValues<MyEnum>()) 
 {
-    Console.WriteLine(val.ToString); 
+    Console.WriteLine(val.ToString()); 
 }
 
 // outputs:
@@ -182,3 +182,10 @@ foreach(MyEnum val in EnumExtensions.GetValues<MyEnum>())
 // Value3
 
 ```
+## IEnumerable Extensions
+### IEnumerable<T>.Shuffle()
+Randomizes the collection order
+### IEnumerable<T>.PickRandom()
+Gets a random item from the enumerable
+### IEnumerable<T>.DistinctBy(selector)
+Returns distinct elements from a sequence by using the specified selector. It works like IEnumerable<T>.Distinct(IEqualityComparer<TSource> comparer) from System.Linq but instead of the EqualityComparer an inline comparer is provided.

@@ -97,6 +97,8 @@ Console.WriteLine(dictionaryWithObjects.Select(pair => pair.Key + " - " + pair.V
 // Object2 - Desc2
 // Object3 - Desc3
 ```
+### String.Inject(params)
+A simple way to call a string.Format(str, args).
 
 ## Conversion & Encodiing Extensions
 ### string.ConvertTo<T>();
@@ -189,3 +191,4 @@ Randomizes the collection order
 Gets a random item from the enumerable
 ### IEnumerable<T>.DistinctBy(selector)
 Returns distinct elements from a sequence by using the specified selector. It works like IEnumerable<T>.Distinct(IEqualityComparer<TSource> comparer) from System.Linq but instead of the EqualityComparer an inline comparer is provided.
+

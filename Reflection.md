@@ -5,7 +5,7 @@ Returns the directory for the Assembly
 
 ## Attributes
 ### Assembly.GetAllTypesWithAttribute<AttributeType>()
-As the method name states, it returns an IEnumerable containing all types from the Assembly that have the <AttributeType>
+As the method name states, it returns an IEnumerable containing all types from the Assembly that have the < AttributeType>
 
 ### Type.InspectProperties<AttributeType>()
 Gets all properties from the type that are marked with the specified attribute. This returns a list of 
@@ -32,4 +32,4 @@ WIP
 ### Type.GetNameWithoutGenericArity()
 WIP
 ### Type.IsSubtypeOf<SuperType>()
-Returns true if the Type is subtype of <SuperType>
+Returns true if the Type is subtype of < SuperType>
